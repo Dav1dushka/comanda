@@ -1,0 +1,14 @@
+services:
+  comanda:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      COMANDA_SECRET: ${COMANDA_SECRET:-change-me-to-a-long-random-string-please}
+      COMANDA_STAFF_PASSWORD: ${COMANDA_STAFF_PASSWORD:-comanda}
+    volumes:
+      - comanda-data:/data
+    restart: unless-stopped
+
+volumes:
+  comanda-data:
